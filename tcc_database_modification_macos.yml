@@ -1,0 +1,25 @@
+title: TCC Database Modification - macOS
+id: 7a2c9e41-6d83-4f15-b927-3e8c1a5d6042
+status: experimental
+description: Detects file activity involving macOS TCC databases, which store application privacy permissions. Unauthorized changes may indicate attempts to tamper with privacy controls.
+references:
+    - https://attack.mitre.org/techniques/T1548/006/
+author: Greeshma M G
+date: 2026/12/04
+tags:
+    - attack.privilege-escalation
+    - attack.t1548.006
+logsource:
+    product: macos
+    category: file_event
+
+detection:
+    selection:
+        TargetFilename|endswith: '/com.apple.TCC/TCC.db'
+    condition: selection
+
+falsepositives:
+    - Legitimate macOS privacy permission changes
+    - Operating system updates
+
+level: medium

@@ -1,0 +1,32 @@
+title: Shell Profile File Modification - macOS
+id: 6b3f8d21-9a47-4c62-b815-2e7d0f9a631c
+status: experimental
+description: Detects file activity involving macOS shell profile files that may be modified to establish persistence or execute commands when a shell starts.
+references:
+    - https://attack.mitre.org/techniques/T1546/004/
+author: Greeshma M G
+date: 2026/12/04
+tags:
+    - attack.persistence
+    - attack.t1546.004
+
+logsource:
+    product: macos
+    category: file_event
+
+detection:
+    selection:
+        TargetFilename|endswith:
+            - '.zshrc'
+            - '.zprofile'
+            - '.zshenv'
+            - '.bash_profile'
+            - '.bashrc'
+            - '.profile'
+    condition: selection
+
+falsepositives:
+    - Legitimate user shell configuration changes
+    - Software installation or configuration
+
+level: medium

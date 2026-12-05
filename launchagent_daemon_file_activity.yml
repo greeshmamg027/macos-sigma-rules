@@ -1,0 +1,32 @@
+title: LaunchAgent and LaunchDaemon Plist File Activity - macOS
+id: 8f2d6c41-7b93-4e15-a620-91c3e8b52d74
+status: experimental
+description: Detects file activity involving plist files in macOS LaunchAgent and LaunchDaemon directories, which may indicate persistence.
+references:
+    - https://attack.mitre.org/techniques/T1543/001/
+    - https://attack.mitre.org/techniques/T1543/004/
+author: Greeshma M G
+date: 2026/12/03
+tags:
+    - attack.persistence
+    - attack.t1543.001
+    - attack.t1543.004
+logsource:
+    product: macos
+    category: file_event
+
+detection:
+    selection_path:
+        TargetFilename|contains:
+            - '/Library/LaunchAgents/'
+            - '/Library/LaunchDaemons/'
+    selection_extension:
+        TargetFilename|endswith: '.plist'
+    condition: selection_path and selection_extension
+
+falsepositives:
+    - Legitimate application installation
+    - Software updates
+    - Administrator configuration changes
+
+level: medium
